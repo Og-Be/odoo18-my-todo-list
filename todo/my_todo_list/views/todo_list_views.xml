@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ============ LIST VIEW ============ -->
+    <record id="view_todo_list_list" model="ir.ui.view">
+        <field name="name">todo.list.list</field>
+        <field name="model">todo.list</field>
+        <field name="arch" type="xml">
+            <list string="To-do List" decoration-success="state == 'complete'">
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state"/>
+                <!-- ไม่โชว์ all_done ตามที่คุณบอก -->
+            </list>
+        </field>
+    </record>
+
+    <!-- ============ FORM VIEW ============ -->
+    <record id="view_todo_list_form" model="ir.ui.view">
+        <field name="name">todo.list.form</field>
+        <field name="model">todo.list</field>
+        <field name="arch" type="xml">
+            <form string="To-do List">
+
+                <header>
+                    <!-- Left button: PROGRESS -->
+                    <button name="action_start"
+                            type="object"
+                            string="PROGRESS"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_complete"
+                            type="object"
+                            string="COMPLETE"
+                            class="btn-success"
+                            invisible="state != 'in_progress'"/>
+
+                    <!-- Right statusbar -->
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,in_progress,complete"/>
+                </header>
+
+                <sheet>
+                    <!-- Title ใหญ่ -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                   placeholder="e.g. Odoo lesson"
+                                   readonly="state == 'complete'"/>
+                        </h1>
+                    </div>
+
+                    <!-- Layout: ซ้าย Tags/Attendees | ขวา Dates -->
+                    <group>
+                        <group>
+                            <field name="tag_ids"
+                                   widget="many2many_tags"
+                                   readonly="state == 'complete'"/>
+                        </group>
+
+                        <group>
+                            <field name="start_date"
+                                   readonly="state == 'complete'"/>
+                            <field name="end_date"
+                                   readonly="state == 'complete'"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <!-- Items tab -->
+                        <page string="List">
+                            <field name="line_ids"
+                                   readonly="state == 'complete'"
+                                   context="{'default_todo_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" invisible="1"/>
+                                    <field name="name"
+                                           readonly="parent.state == 'complete'"/>
+                                    <field name="description"
+                                           readonly="parent.state == 'complete'"/>
+
+                                    <!-- checkbox Done: โชว์เฉพาะ In Progress -->
+                                    <field name="is_done"
+                                           string="Done"
+                                           column_invisible="parent.state != 'in_progress'"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Attendee tab (เหมือนตัวอย่าง) -->
+                        <page string="Attendee">
+                            <separator string="Attendees"/>
+                            <group>
+                                <field name="participant_ids"
+                                    widget="many2many_avatar_user"
+                                    readonly="state == 'complete'"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ ACTIONS ============ -->
+    <record id="action_todo_list" model="ir.actions.act_window">
+        <field name="name">To-do List</field>
+        <field name="res_model">todo.list</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_todo_list_uncomplete" model="ir.actions.act_window">
+        <field name="name">To-do List Uncomplete</field>
+        <field name="res_model">todo.list</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state','!=','complete')]</field>
+    </record>
+
+    <record id="action_todo_list_complete" model="ir.actions.act_window">
+        <field name="name">To-do List Complete</field>
+        <field name="res_model">todo.list</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state','=','complete')]</field>
+    </record>
+
+</odoo>

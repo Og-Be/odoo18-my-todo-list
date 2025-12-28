@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_todo_list_user,access_todo_list_user,model_todo_list,,1,1,1,1
+access_todo_list_line_user,access_todo_list_line_user,model_todo_list_line,,1,1,1,1
+access_todo_tag_user,access_todo_tag_user,model_todo_tag,,1,1,1,1

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Root -->
+    <menuitem id="menu_todo_root" name="To-do List" sequence="10"/>
+
+    <!-- Menus on header -->
+    <menuitem id="menu_todo_all"
+              name="To-do List"
+              parent="menu_todo_root"
+              action="action_todo_list"
+              sequence="10"/>
+
+    <menuitem id="menu_todo_uncomplete"
+              name="To-do List Uncomplete"
+              parent="menu_todo_root"
+              action="action_todo_list_uncomplete"
+              sequence="20"/>
+
+    <menuitem id="menu_todo_complete"
+              name="To-do List Complete"
+              parent="menu_todo_root"
+              action="action_todo_list_complete"
+              sequence="30"/>
+</odoo>
